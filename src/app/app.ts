@@ -1,7 +1,9 @@
-﻿import { Component, signal } from '@angular/core';
+﻿import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
-import { filter } from 'rxjs';
+import { Router, RouterOutlet, NavigationEnd } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map, startWith } from 'rxjs';
+
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NavbarComponent } from './core/layout/navbar/navbar.component';
 import { FooterComponent } from './core/layout/footer/footer.component';
@@ -20,19 +22,30 @@ import { FooterComponent } from './core/layout/footer/footer.component';
   styleUrls: ['./app.scss'],
 })
 export class App {
-  protected readonly showShell = signal(true);
+  private router = inject(Router);
 
-  constructor(private readonly router: Router) {
-    this.updateLayout(this.router.url);
+  // 🔥 نحول router events لـ signal
+ private currentRoute = toSignal(
+  this.router.events.pipe(
+    filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+    map(() => {
+      let route = this.router.routerState.root;
 
-    this.router.events
-      .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
-      .subscribe((event) => {
-        this.updateLayout(event.urlAfterRedirects);
-      });
-  }
+      while (route.firstChild) {
+        route = route.firstChild;
+      }
 
-  private updateLayout(url: string): void {
-    this.showShell.set(!url.startsWith('/auth'));
-  }
+      return route.snapshot.data;
+    })
+  ),
+  { initialValue: null }
+);
+
+protected showShell = computed(() => {
+  const data = this.currentRoute();
+
+  if (!data) return false;
+
+  return data['layout'] !== false;
+});
 }

@@ -3,7 +3,7 @@ import { AuthGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
 
-  { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+  { path: '', redirectTo: 'auth/login', pathMatch: 'full' },
 
   {
     path: 'auth',

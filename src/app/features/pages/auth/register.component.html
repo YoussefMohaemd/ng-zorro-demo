@@ -1,48 +1,73 @@
 <div class="auth-shell">
-  <div class="auth-card">
-    <div class="auth-logo">
-      <i nz-icon nzType="user-add" nzTheme="outline" class="text-4xl text-primary-600"></i>
+  <div class="auth-card animate-fade-in">
+
+    <!-- HEADER -->
+    <div class="auth-header">
+      <div class="auth-icon">
+        <i nz-icon nzType="user-add" nzTheme="outline"></i>
+      </div>
+
       <h1>Create account</h1>
-      <p class="text-gray-500 dark:text-gray-400">Register for a modern admin experience with full access.</p>
+      <p>Register for a modern admin experience with full access.</p>
     </div>
 
-    <form [formGroup]="registerForm" (ngSubmit)="submit()" class="space-y-6">
+    <!-- FORM -->
+    <form [formGroup]="registerForm" (ngSubmit)="submit()" class="auth-form">
+
+      <!-- NAME -->
       <nz-form-item>
-        <nz-form-label [nzSpan]="24" nzRequired>Full name</nz-form-label>
-        <nz-form-control [nzErrorTip]="'Please enter your name.'" nzHasFeedback>
-          <input nz-input formControlName="name" placeholder="Jane Doe" />
+        <nz-form-label nzRequired>Full name</nz-form-label>
+        <nz-form-control nzHasFeedback nzErrorTip="Please enter your name">
+          <input nz-input formControlName="name" placeholder="Jane Doe" class="custom-input" />
         </nz-form-control>
       </nz-form-item>
 
+      <!-- EMAIL -->
       <nz-form-item>
-        <nz-form-label [nzSpan]="24" nzRequired>Email</nz-form-label>
-        <nz-form-control [nzErrorTip]="'A valid email is required.'" nzHasFeedback>
-          <input nz-input formControlName="email" placeholder="you@example.com" />
+        <nz-form-label nzRequired>Email</nz-form-label>
+        <nz-form-control nzHasFeedback nzErrorTip="Valid email required">
+          <input nz-input formControlName="email" placeholder="you@example.com" class="custom-input" />
         </nz-form-control>
       </nz-form-item>
 
+      <!-- PASSWORD -->
       <nz-form-item>
-        <nz-form-label [nzSpan]="24" nzRequired>Password</nz-form-label>
-        <nz-form-control [nzErrorTip]="'Password must be at least 8 characters.'" nzHasFeedback>
-          <input nz-input type="password" formControlName="password" placeholder="Create password" />
+        <nz-form-label nzRequired>Password</nz-form-label>
+        <nz-form-control nzHasFeedback nzErrorTip="Min 8 characters">
+          <input nz-input type="password" formControlName="password" placeholder="Create password" class="custom-input" />
         </nz-form-control>
       </nz-form-item>
 
+      <!-- CONFIRM PASSWORD -->
       <nz-form-item>
-        <nz-form-label [nzSpan]="24" nzRequired>Confirm password</nz-form-label>
-        <nz-form-control [nzErrorTip]="registerForm.hasError('mismatch') ? 'Passwords do not match.' : 'Confirm your password.'" nzHasFeedback>
-          <input nz-input type="password" formControlName="confirmPassword" placeholder="Confirm password" />
+        <nz-form-label nzRequired>Confirm password</nz-form-label>
+        <nz-form-control
+          nzHasFeedback
+          [nzErrorTip]="registerForm.hasError('mismatch') ? 'Passwords do not match' : 'Confirm password'"
+        >
+          <input
+            nz-input
+            type="password"
+            formControlName="confirmPassword"
+            placeholder="Confirm password"
+            class="custom-input"
+          />
         </nz-form-control>
       </nz-form-item>
 
-      <button nz-button nzType="primary" nzBlock [disabled]="loading">
+      <!-- BUTTON -->
+      <button nz-button nzType="primary" nzBlock class="auth-btn" [disabled]="loading">
         <span *ngIf="!loading">Create account</span>
         <span *ngIf="loading">Creating account...</span>
       </button>
+
     </form>
 
-    <div class="border-t pt-4 text-center text-sm text-gray-500 dark:text-gray-400">
-      Already have an account? <a routerLink="/auth/login" class="text-primary-600 hover:text-primary-800">Sign in</a>
+    <!-- FOOTER -->
+    <div class="auth-footer">
+      Already have an account?
+      <a routerLink="/auth/login">Sign in</a>
     </div>
+
   </div>
 </div>

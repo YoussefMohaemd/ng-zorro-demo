@@ -2,7 +2,6 @@
 
   <!-- HERO -->
   <div class="rounded-3xl p-8 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border shadow-xl">
-
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
 
       <div>
@@ -22,7 +21,6 @@
 
       <!-- ACTIONS -->
       <div class="flex flex-wrap gap-3">
-
         <button nz-button nzType="primary" (click)="openInviteModal()">
           <i nz-icon nzType="user-add"></i>
           Invite Member
@@ -40,7 +38,6 @@
             Import
           </button>
         </label>
-
       </div>
 
     </div>
@@ -48,7 +45,6 @@
 
   <!-- STATS -->
   <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-
     <div class="glass-surface p-6 rounded-3xl text-center">
       <div class="text-3xl font-black">{{ totalUsers() }}</div>
       <div class="text-slate-500">Total</div>
@@ -68,100 +64,91 @@
       <div class="text-3xl font-black text-amber-500">{{ pendingInvites() }}</div>
       <div class="text-slate-500">Invites</div>
     </div>
-
   </div>
 
   <!-- TABLE -->
   <nz-card class="rounded-3xl shadow-xl">
-
-    <nz-table
-      [nzData]="filteredUsers()"
-      [nzLoading]="isLoading()"
-      [nzPageSize]="10"
-    >
+    <nz-table [nzData]="filteredUsers()" [nzLoading]="isLoading()" [nzPageSize]="10">
 
       <thead>
         <tr>
           <th>User</th>
           <th>Email</th>
-          <th>Role</th>
-          <th>Status</th>
-          <th>Actions</th>
+          <th class="text-center">Role</th>
+          <th class="text-center">Status</th>
+          <th class="text-center">Actions</th>
         </tr>
       </thead>
 
       <tbody>
-        <tr *ngFor="let user of filteredUsers(); trackBy: trackByFn">
+        @for (user of filteredUsers(); track user.id; let i = $index) {
+          <tr class="table-row-animate" [style.animationDelay.ms]="i * 60">
 
-          <td>
-            <div class="flex items-center gap-3">
-              <nz-avatar [nzText]="user.name[0]" nzSize="large"></nz-avatar>
-              <div>
-                <div class="font-bold">{{ user.name }}</div>
-                <div class="text-xs text-slate-500">{{ user.role }}</div>
+            <td>
+              <div class="flex items-center gap-3">
+                <nz-avatar
+                  class="avatar-animate"
+                  [nzText]="user.name[0]"
+                  nzSize="large">
+                </nz-avatar>
+
+                <div>
+                  <div class="font-bold">{{ user.name }}</div>
+                  <div class="text-xs text-slate-500">{{ user.role }}</div>
+                </div>
               </div>
-            </div>
-          </td>
+            </td>
 
-          <td>{{ user.email }}</td>
+            <td>{{ user.email }}</td>
 
-          <td>
-            <span class="px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-600">
-              {{ user.role }}
-            </span>
-          </td>
+            <td class="text-center">
+              <span class="px-2 py-1 rounded-full text-xs bg-blue-100 text-blue-600">
+                {{ user.role }}
+              </span>
+            </td>
 
-          <td>
-            <span
-              class="px-2 py-1 rounded-full text-xs"
-              [ngClass]="{
-                'bg-green-100 text-green-600': user.status === 'active',
-                'bg-red-100 text-red-600': user.status !== 'active'
-              }"
-            >
-              {{ user.status }}
-            </span>
-          </td>
+            <td class="text-center">
+              <span
+                class="status-badge"
+                [ngClass]="{
+                  'status-active': user.status === 'active',
+                  'status-inactive': user.status !== 'active'
+                }">
+                {{ user.status }}
+              </span>
+            </td>
 
-          <td class="flex gap-2">
+            <td>
+              <div class="flex justify-center">
+                <nz-switch
+                  [ngModel]="user.status === 'active'"
+                  (ngModelChange)="toggleStatus(user, $event)">
+                </nz-switch>
+              </div>
+            </td>
 
-            <nz-switch
-              [ngModel]="user.status === 'active'"
-              (ngModelChange)="toggleStatus(user, $event)"
-            ></nz-switch>
-
-          </td>
-
-        </tr>
+          </tr>
+        }
       </tbody>
 
     </nz-table>
-
   </nz-card>
 
-  <!-- INVITE MODAL -->
+  <!-- MODAL -->
   <nz-modal
     [nzVisible]="isInviteModalVisible()"
     nzTitle="Invite Member"
     (nzOnCancel)="closeInviteModal()"
     (nzOnOk)="sendInvite()"
   >
+    <form [formGroup]="inviteForm" class="space-y-4">
+      <input nz-input formControlName="email" placeholder="Email" />
 
-   <form [formGroup]="inviteForm" class="space-y-4">
-
-  <div nz-form-item>
-    <input nz-input formControlName="email" placeholder="Email" />
-  </div>
-
-  <div nz-form-item>
-    <nz-select formControlName="role" class="w-full">
-      <nz-option nzValue="member" nzLabel="Member"></nz-option>
-      <nz-option nzValue="admin" nzLabel="Admin"></nz-option>
-    </nz-select>
-  </div>
-
-</form>
-
+      <nz-select formControlName="role" class="w-full">
+        <nz-option nzValue="member" nzLabel="Member"></nz-option>
+        <nz-option nzValue="admin" nzLabel="Admin"></nz-option>
+      </nz-select>
+    </form>
   </nz-modal>
 
 </div>

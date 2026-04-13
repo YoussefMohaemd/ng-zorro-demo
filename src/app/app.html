@@ -1,19 +1,23 @@
 ﻿<nz-layout class="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-  <app-navbar *ngIf="showShell()"></app-navbar>
 
-  <nz-layout *ngIf="showShell()">
-    <nz-layout class="bg-slate-50 dark:bg-slate-950">
-      <nz-content class="py-6 px-4 md:px-6">
-        <div class="container mx-auto">
-          <router-outlet></router-outlet>
-        </div>
-      </nz-content>
+  @if (showShell()) {
+    <app-navbar></app-navbar>
 
-      <app-footer></app-footer>
+    <nz-layout>
+      <nz-layout class="bg-slate-50 dark:bg-slate-950">
+        <nz-content class="py-6 px-4 md:px-6">
+          <div class="container mx-auto">
+            <router-outlet></router-outlet>
+          </div>
+        </nz-content>
+
+        <app-footer></app-footer>
+      </nz-layout>
     </nz-layout>
-  </nz-layout>
+  } @else {
+    <div class="min-h-screen bg-slate-50 dark:bg-slate-950">
+      <router-outlet></router-outlet>
+    </div>
+  }
 
-  <div *ngIf="!showShell()" class="min-h-screen bg-slate-50 dark:bg-slate-950">
-    <router-outlet></router-outlet>
-  </div>
 </nz-layout>
