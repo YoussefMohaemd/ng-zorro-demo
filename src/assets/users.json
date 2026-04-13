@@ -1,0 +1,202 @@
+[
+  {
+    "id": 1,
+    "name": "Admin User",
+    "email": "admin@demo.com",
+    "role": "admin",
+    "status": "active",
+    "createdDate": "2024-01-01"
+  },
+  {
+    "id": 2,
+    "name": "Regular User",
+    "email": "user@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-02"
+  },
+  {
+    "id": 3,
+    "name": "Inactive User",
+    "email": "inactive@demo.com",
+    "role": "user",
+    "status": "inactive",
+    "createdDate": "2024-01-03"
+  },
+  {
+    "id": 4,
+    "name": "Manager User",
+    "email": "manager@demo.com",
+    "role": "admin",
+    "status": "active",
+    "createdDate": "2024-01-04"
+  },
+  {
+    "id": 5,
+    "name": "Support Agent",
+    "email": "support@demo.com",
+    "role": "admin",
+    "status": "active",
+    "createdDate": "2024-01-05"
+  },
+  {
+    "id": 6,
+    "name": "Guest User",
+    "email": "guest@demo.com",
+    "role": "user",
+    "status": "inactive",
+    "createdDate": "2024-01-06"
+  },
+  {
+    "id": 7,
+    "name": "Maria Gomez",
+    "email": "maria.gomez@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-07"
+  },
+  {
+    "id": 8,
+    "name": "Kevin Parker",
+    "email": "kevin.parker@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-08"
+  },
+  {
+    "id": 9,
+    "name": "Ava Nelson",
+    "email": "ava.nelson@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-09"
+  },
+  {
+    "id": 10,
+    "name": "Ryan Foster",
+    "email": "ryan.foster@demo.com",
+    "role": "user",
+    "status": "inactive",
+    "createdDate": "2024-01-10"
+  },
+  {
+    "id": 11,
+    "name": "Nina Brooks",
+    "email": "nina.brooks@demo.com",
+    "role": "admin",
+    "status": "active",
+    "createdDate": "2024-01-11"
+  },
+  {
+    "id": 12,
+    "name": "Dylan Scott",
+    "email": "dylan.scott@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-12"
+  },
+  {
+    "id": 13,
+    "name": "Lila James",
+    "email": "lila.james@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-13"
+  },
+  {
+    "id": 14,
+    "name": "Omar Knight",
+    "email": "omar.knight@demo.com",
+    "role": "admin",
+    "status": "active",
+    "createdDate": "2024-01-14"
+  },
+  {
+    "id": 15,
+    "name": "Chloe Morgan",
+    "email": "chloe.morgan@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-15"
+  },
+  {
+    "id": 16,
+    "name": "Isaac Reed",
+    "email": "isaac.reed@demo.com",
+    "role": "user",
+    "status": "inactive",
+    "createdDate": "2024-01-16"
+  },
+  {
+    "id": 17,
+    "name": "Maya Bell",
+    "email": "maya.bell@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-17"
+  },
+  {
+    "id": 18,
+    "name": "Noah Fisher",
+    "email": "noah.fisher@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-18"
+  },
+  {
+    "id": 19,
+    "name": "Erin Price",
+    "email": "erin.price@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-19"
+  },
+  {
+    "id": 20,
+    "name": "Jack Rivera",
+    "email": "jack.rivera@demo.com",
+    "role": "user",
+    "status": "inactive",
+    "createdDate": "2024-01-20"
+  },
+  {
+    "id": 21,
+    "name": "Sophie Clark",
+    "email": "sophie.clark@demo.com",
+    "role": "admin",
+    "status": "active",
+    "createdDate": "2024-01-21"
+  },
+  {
+    "id": 22,
+    "name": "Evan Kelly",
+    "email": "evan.kelly@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-22"
+  },
+  {
+    "id": 23,
+    "name": "Ariana Stewart",
+    "email": "ariana.stewart@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-23"
+  },
+  {
+    "id": 24,
+    "name": "Leo Hayes",
+    "email": "leo.hayes@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-24"
+  },
+  {
+    "id": 25,
+    "name": "Zara Wright",
+    "email": "zara.wright@demo.com",
+    "role": "user",
+    "status": "active",
+    "createdDate": "2024-01-25"
+  }
+]

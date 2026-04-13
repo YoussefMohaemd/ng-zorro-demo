@@ -1,0 +1,110 @@
+﻿<nz-footer class="relative mt-5 rounded-3xl overflow-hidden
+bg-white/40 dark:bg-slate-900/40 backdrop-blur-2xl
+border border-slate-200/30 dark:border-slate-700/30 shadow-2xl">
+
+  <!-- background glow -->
+  <div class="absolute inset-0 bg-gradient-to-t from-blue-500/5 via-transparent to-transparent pointer-events-none"></div>
+
+  <div class="relative max-w-7xl mx-auto grid gap-12
+  lg:grid-cols-[2fr_1fr_1fr]">
+
+    <!-- LEFT SECTION -->
+    <div class="space-y-6">
+
+      <div class="flex items-center gap-4">
+
+        <div class="h-14 w-14 rounded-2xl flex items-center justify-center
+        bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-xl">
+          <i nz-icon nzType="radar-chart" nzTheme="fill" class="text-2xl"></i>
+        </div>
+
+        <div>
+          <h3 class="text-2xl font-black text-slate-900 dark:text-white tracking-wide">
+            PULSE
+          </h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+            Enterprise-grade dashboard platform built for modern SaaS teams.
+            Scalable, secure, and beautiful.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- links -->
+      <div class="flex flex-wrap gap-5 pt-5 border-t border-slate-200/40 dark:border-slate-700/40">
+        <a routerLink="/privacy"
+           class="text-sm text-slate-500 hover:text-blue-500 transition">
+          Privacy
+        </a>
+        <a routerLink="/terms"
+           class="text-sm text-slate-500 hover:text-blue-500 transition">
+          Terms
+        </a>
+        <a routerLink="/security"
+           class="text-sm text-slate-500 hover:text-blue-500 transition">
+          Security
+        </a>
+      </div>
+
+    </div>
+
+    <!-- PRODUCT -->
+    <div class="space-y-5">
+      <h4 class="text-xs font-bold tracking-[0.3em] text-slate-500 uppercase">
+        Product
+      </h4>
+
+      <ul class="space-y-3">
+        <li><a class="footer-link">Features</a></li>
+        <li><a class="footer-link">Pricing</a></li>
+        <li><a class="footer-link">Integrations</a></li>
+        <li><a class="footer-link">Changelog</a></li>
+      </ul>
+    </div>
+
+    <!-- COMPANY -->
+    <div class="space-y-5">
+      <h4 class="text-xs font-bold tracking-[0.3em] text-slate-500 uppercase">
+        Company
+      </h4>
+
+      <ul class="space-y-3">
+        <li><a class="footer-link">About</a></li>
+        <li><a class="footer-link">Careers</a></li>
+        <li><a routerLink="/docs" class="footer-link">Docs</a></li>
+        <li><a class="footer-link">Press</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- SOCIAL -->
+  <div class="relative max-w-7xl mx-auto px-6 mt-14 flex flex-col lg:flex-row
+  items-center justify-between gap-6">
+
+    <div class="flex items-center gap-3">
+<a class="social-btn hover:bg-sky-500/10 hover:text-sky-500">
+  <i nz-icon nzType="twitter-circle" nzTheme="outline"></i>
+</a>
+
+<a class="social-btn hover:bg-blue-500/10 hover:text-blue-500">
+  <i nz-icon nzType="linkedin" nzTheme="outline"></i>
+</a>
+
+<a class="social-btn hover:bg-slate-900/10 dark:hover:bg-white/10">
+  <i nz-icon nzType="github" nzTheme="outline"></i>
+</a>
+
+<a class="social-btn hover:bg-indigo-500/10 hover:text-indigo-500">
+  <i nz-icon nzType="message" nzTheme="outline"></i>
+</a>
+
+    </div>
+
+    <p class="text-xs text-slate-500 text-center lg:text-right">
+      © 2024 PULSE Analytics • Built with Angular + NG-ZORRO + Tailwind
+    </p>
+
+  </div>
+
+</nz-footer>

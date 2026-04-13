@@ -1,0 +1,252 @@
+[
+  {
+    "id": 1,
+    "name": "Premium Laptop",
+    "description": "High performance laptop",
+    "price": 1299,
+    "stock": 10,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 2,
+    "name": "Wireless Mouse",
+    "description": "Ergonomic mouse",
+    "price": 29,
+    "stock": 50,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 3,
+    "name": "Office Chair",
+    "description": "Comfortable chair",
+    "price": 299,
+    "stock": 5,
+    "category": "Furniture",
+    "image": "https://via.placeholder.com/150",
+    "status": "inactive"
+  },
+  {
+    "id": 4,
+    "name": "Smartphone",
+    "description": "Latest model smartphone",
+    "price": 799,
+    "stock": 25,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 5,
+    "name": "Gaming Headset",
+    "description": "Surround sound headset",
+    "price": 89,
+    "stock": 30,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 6,
+    "name": "Standing Desk",
+    "description": "Height-adjustable desk",
+    "price": 399,
+    "stock": 12,
+    "category": "Furniture",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 7,
+    "name": "USB-C Hub",
+    "description": "Multi-port USB-C hub",
+    "price": 49,
+    "stock": 40,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 8,
+    "name": "Noise-canceling Earbuds",
+    "description": "Wireless noise-canceling earbuds",
+    "price": 149,
+    "stock": 20,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 9,
+    "name": "4K Monitor",
+    "description": "Ultra HD display",
+    "price": 499,
+    "stock": 8,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 10,
+    "name": "Portable SSD",
+    "description": "Fast external SSD",
+    "price": 129,
+    "stock": 22,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 11,
+    "name": "Mechanical Keyboard",
+    "description": "RGB mechanical keyboard",
+    "price": 119,
+    "stock": 18,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 12,
+    "name": "Coffee Maker",
+    "description": "Automatic drip coffee maker",
+    "price": 89,
+    "stock": 15,
+    "category": "Appliances",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 13,
+    "name": "Desk Lamp",
+    "description": "LED desk lamp with dimmer",
+    "price": 39,
+    "stock": 35,
+    "category": "Furniture",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 14,
+    "name": "Wireless Charger",
+    "description": "Fast Qi wireless charger",
+    "price": 25,
+    "stock": 60,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 15,
+    "name": "Smartwatch",
+    "description": "Fitness smartwatch",
+    "price": 229,
+    "stock": 14,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 16,
+    "name": "Travel Backpack",
+    "description": "Water-resistant travel backpack",
+    "price": 79,
+    "stock": 27,
+    "category": "Accessories",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 17,
+    "name": "Insulated Water Bottle",
+    "description": "Stainless steel water bottle",
+    "price": 24,
+    "stock": 42,
+    "category": "Accessories",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 18,
+    "name": "Monitor Stand",
+    "description": "Adjustable monitor stand",
+    "price": 59,
+    "stock": 16,
+    "category": "Furniture",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 19,
+    "name": "Wi-Fi Router",
+    "description": "Dual-band Wi-Fi router",
+    "price": 129,
+    "stock": 24,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 20,
+    "name": "Tablet",
+    "description": "10-inch tablet",
+    "price": 349,
+    "stock": 11,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 21,
+    "name": "Bluetooth Speaker",
+    "description": "Portable Bluetooth speaker",
+    "price": 69,
+    "stock": 29,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 22,
+    "name": "Gaming Chair",
+    "description": "Ergonomic gaming chair",
+    "price": 249,
+    "stock": 9,
+    "category": "Furniture",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 23,
+    "name": "Laser Printer",
+    "description": "Fast monochrome printer",
+    "price": 179,
+    "stock": 7,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "inactive"
+  },
+  {
+    "id": 24,
+    "name": "External Hard Drive",
+    "description": "2TB portable hard drive",
+    "price": 99,
+    "stock": 20,
+    "category": "Electronics",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  },
+  {
+    "id": 25,
+    "name": "Desk Organizer",
+    "description": "Multi-compartment desk organizer",
+    "price": 34,
+    "stock": 33,
+    "category": "Accessories",
+    "image": "https://via.placeholder.com/150",
+    "status": "active"
+  }
+]

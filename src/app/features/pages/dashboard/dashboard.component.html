@@ -1,0 +1,240 @@
+<div class="dashboard-wrapper py-8 lg:py-12 space-y-10">
+  <!-- HERO -->
+  <section class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+    <div class="space-y-3">
+      <span class="badge-live">Live Data</span>
+
+      <h1 class="text-4xl lg:text-5xl font-black text-gradient">Dashboard</h1>
+
+      <p class="text-slate-600 dark:text-slate-400 max-w-lg">
+        Real-time analytics, revenue insights, and actionable metrics.
+      </p>
+    </div>
+  </section>
+
+  <!-- STATS (MAIN KPIs) -->
+  <section>
+    <nz-row [nzGutter]="[24, 24]">
+      <nz-col [nzSpan]="6" *ngFor="let stat of stats$ | async">
+        <nz-card class="glass-card stat-card hover-lift">
+          <div class="flex justify-between items-center">
+            <div>
+              <div class="text-sm text-slate-500 dark:text-slate-400">
+                {{ stat.title }}
+              </div>
+              <div class="text-2xl font-extrabold dark:text-white">
+                {{ stat.value }}
+              </div>
+            </div>
+
+            <i nz-icon [nzType]="stat.icon" class="text-2xl text-blue-500 animate-float"></i>
+          </div>
+        </nz-card>
+      </nz-col>
+    </nz-row>
+  </section>
+
+  <!-- ANALYTICS (CHART + HEALTH) -->
+  <section>
+    <nz-row [nzGutter]="24">
+      <!-- CHART -->
+      <nz-col [nzSpan]="16">
+        <nz-card class="glass-card">
+          <h2 class="section-title">Revenue Trends</h2>
+          <canvas #salesCanvas class="h-80"></canvas>
+        </nz-card>
+      </nz-col>
+
+      <!-- HEALTH -->
+      <nz-col [nzSpan]="8">
+        <nz-card class="glass-card">
+          <h2 class="section-title">Platform Health</h2>
+
+          <ng-container *ngIf="dashboardData$ | async as data">
+            <div class="space-y-6">
+              <div>
+                <div class="flex justify-between dark:text-white">
+                  <span>Products</span>
+                  <span>{{ data.activeProducts.length }}</span>
+                </div>
+                <nz-progress [nzPercent]="75" nzSize="small"></nz-progress>
+              </div>
+
+              <div>
+                <div class="flex justify-between dark:text-white">
+                  <span>Users</span>
+                  <span>{{ data.activeUsers.length }}</span>
+                </div>
+                <nz-progress [nzPercent]="85" nzSize="small"></nz-progress>
+              </div>
+
+              <div>
+                <div class="flex justify-between dark:text-white">
+                  <span>Pending Orders</span>
+                  <span>{{ data.pendingOrders.length }}</span>
+                </div>
+                <nz-progress [nzPercent]="60" nzSize="small"></nz-progress>
+              </div>
+            </div>
+          </ng-container>
+        </nz-card>
+      </nz-col>
+    </nz-row>
+  </section>
+
+  <!-- EXTRA INSIGHTS -->
+  <section>
+    <nz-row [nzGutter]="24">
+      <nz-col [nzSpan]="6">
+        <nz-card class="glass-card hover-lift text-center">
+          <p class="text-slate-500 dark:text-slate-400">Uptime</p>
+          <h2 class="text-2xl font-bold text-emerald-500">99.98%</h2>
+          <nz-progress [nzPercent]="99" nzSize="small"></nz-progress>
+        </nz-card>
+      </nz-col>
+
+      <nz-col [nzSpan]="6">
+        <nz-card class="glass-card hover-lift text-center">
+          <p class="text-slate-500 dark:text-slate-400">Latency</p>
+          <h2 class="text-2xl font-bold text-blue-500">120ms</h2>
+          <nz-progress [nzPercent]="70" nzSize="small"></nz-progress>
+        </nz-card>
+      </nz-col>
+
+      <nz-col [nzSpan]="6">
+        <nz-card class="glass-card hover-lift text-center">
+          <p class="text-slate-500 dark:text-slate-400">Errors</p>
+          <h2 class="text-2xl font-bold text-red-500">0.12%</h2>
+          <nz-progress [nzPercent]="12" nzSize="small"></nz-progress>
+        </nz-card>
+      </nz-col>
+
+      <nz-col [nzSpan]="6">
+        <nz-card class="glass-card hover-lift text-center">
+          <p class="text-slate-500 dark:text-slate-400">Requests</p>
+          <h2 class="text-2xl font-bold text-purple-500">1.2M</h2>
+          <nz-progress [nzPercent]="85" nzSize="small"></nz-progress>
+        </nz-card>
+      </nz-col>
+    </nz-row>
+  </section>
+
+  <!-- TABLE + TIMELINE -->
+  <section>
+    <nz-row [nzGutter]="24">
+      <!-- TABLE -->
+      <nz-col [nzSpan]="16">
+        <nz-card class="glass-card">
+          <h2 class="section-title">Recent Orders</h2>
+
+          <ng-container *ngIf="recentOrders$ | async as orders">
+            <nz-table [nzData]="orders" class="modern-table">
+              <tbody>
+                <tr *ngFor="let order of orders; trackBy: trackByFn" class="table-row">
+                  <td class="dark:text-white">{{ order.orderId }}</td>
+                  <td>{{ order.customerName }}</td>
+
+                  <td class="text-emerald-500 font-semibold">${{ order.total }}</td>
+
+                  <td>
+                    <span class="badge-status">
+                      {{ order.status }}
+                    </span>
+                  </td>
+
+                  <td class="text-slate-500 dark:text-slate-400">
+                    {{ order.date | date }}
+                  </td>
+                </tr>
+              </tbody>
+            </nz-table>
+          </ng-container>
+        </nz-card>
+      </nz-col>
+
+      <!-- TIMELINE -->
+      <nz-col [nzSpan]="8">
+        <nz-card class="glass-card">
+          <h2 class="section-title">Activity Timeline</h2>
+
+          <div class="timeline space-y-6">
+            <div class="timeline-item">
+              <span class="dot bg-emerald-500"></span>
+              <div>
+                <p class="dark:text-white">Order shipped</p>
+                <span class="text-xs text-slate-500">2 min ago</span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="dot bg-blue-500"></span>
+              <div>
+                <p class="dark:text-white">New user joined</p>
+                <span class="text-xs text-slate-500">10 min ago</span>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="dot bg-purple-500"></span>
+              <div>
+                <p class="dark:text-white">Revenue increased</p>
+                <span class="text-xs text-slate-500">1 hour ago</span>
+              </div>
+            </div>
+          </div>
+        </nz-card>
+      </nz-col>
+    </nz-row>
+  </section>
+
+  <!-- SYSTEM + PRODUCTS -->
+  <section>
+    <nz-row [nzGutter]="24">
+      <nz-col [nzSpan]="12">
+        <nz-card class="glass-card">
+          <h2 class="section-title">System Status</h2>
+
+          <div class="space-y-4">
+            <div class="flex justify-between">
+              <span>API</span>
+              <span class="text-emerald-500">OK</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span>Database</span>
+              <span class="text-emerald-500">Healthy</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span>Auth</span>
+              <span class="text-yellow-500">Degraded</span>
+            </div>
+          </div>
+        </nz-card>
+      </nz-col>
+
+      <nz-col [nzSpan]="12">
+        <nz-card class="glass-card">
+          <h2 class="section-title">Top Products</h2>
+
+          <div class="space-y-4">
+            <div class="flex justify-between">
+              <span>iPhone 15 Pro</span>
+              <span class="text-emerald-500">$12,400</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span>MacBook Pro</span>
+              <span class="text-emerald-500">$9,800</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span>AirPods</span>
+              <span class="text-emerald-500">$6,200</span>
+            </div>
+          </div>
+        </nz-card>
+      </nz-col>
+    </nz-row>
+  </section>
+</div>

@@ -1,0 +1,185 @@
+<div class="p-6 lg:p-10 space-y-10 animate-fade-in">
+  <!-- HERO -->
+  <div
+    class="relative overflow-hidden rounded-3xl p-8 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/60 dark:border-slate-700/50 shadow-xl"
+  >
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div>
+        <span
+          class="inline-block px-3 py-1 text-xs font-bold rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/30"
+        >
+          Live Catalog
+        </span>
+
+        <h1
+          class="text-4xl font-black mt-3 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent"
+        >
+          Products Dashboard
+        </h1>
+
+        <p class="text-slate-500 dark:text-slate-400 mt-2">
+          Manage your store powered by FakeStore API
+        </p>
+      </div>
+
+      <button
+        nz-button
+        nzType="primary"
+        (click)="openModal()"
+        class="!rounded-xl !px-6 !h-12 shadow-lg hover:scale-105 transition"
+      >
+        + Add Product
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <nz-row [nzGutter]="24">
+    <nz-col [nzSpan]="6">
+      <nz-card class="kpi-card">
+        <p class="dark:text-white">Total Products</p>
+        <h2 class="text-blue-500">
+          {{ products().length }}
+        </h2>
+      </nz-card>
+    </nz-col>
+
+    <nz-col [nzSpan]="6">
+      <nz-card class="kpi-card">
+        <p class="dark:text-white">Categories</p>
+        <h2 class="text-emerald-500">
+          {{ uniqueCategoriesCount() }}
+        </h2>
+      </nz-card>
+    </nz-col>
+
+    <nz-col [nzSpan]="6">
+      <nz-card class="kpi-card">
+        <p class="dark:text-white">Revenue</p>
+        <h2 class="text-purple-500">${{ totalRevenue() }}</h2>
+      </nz-card>
+    </nz-col>
+
+    <nz-col [nzSpan]="6">
+      <nz-card class="kpi-card">
+        <p class="dark:text-white">Status</p>
+        <h2 class="text-emerald-500">Active</h2>
+      </nz-card>
+    </nz-col>
+  </nz-row>
+
+  <!-- SEARCH -->
+  <nz-card class="glass-card">
+    <input
+      nz-input
+      placeholder="Search products..."
+      [value]="searchTerm()"
+      (input)="onSearchChange($any($event.target).value)"
+      class="search-input"
+    />
+  </nz-card>
+
+  <!-- TABLE -->
+  <nz-card class="glass-card">
+    <h2 class="text-xl font-bold mb-4 dark:text-white">Product List</h2>
+
+    <nz-table
+      [nzData]="filteredProducts()"
+      [nzLoading]="isLoading()"
+      [nzFrontPagination]="false"
+      class="custom-table"
+    >
+      <tbody>
+        <tr *ngFor="let product of filteredProducts(); trackBy: trackByFn" class="table-row">
+          <!-- 🔥 PRODUCT CLICKABLE -->
+          <td>
+            <a routerLink="/products/{{ product.id }}" class="flex gap-3 items-center group">
+              <img
+                [src]="product.image"
+                class="w-12 h-12 rounded-xl object-cover border border-slate-200 dark:border-slate-700 group-hover:scale-105 transition"
+              />
+
+              <div>
+                <div class="font-semibold dark:text-white group-hover:text-blue-500 transition">
+                  {{ product.name }}
+                </div>
+                <div class="text-xs text-slate-500">
+                  {{ product.category }}
+                </div>
+              </div>
+            </a>
+          </td>
+
+          <td class="text-emerald-500 font-bold">${{ product.price }}</td>
+
+          <td class="space-x-2">
+            <button nz-button nzType="default" (click)="openModal(product)">Edit</button>
+
+            <button nz-button nzDanger (click)="deleteProduct(product)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+  <nz-modal
+    [(nzVisible)]="modalVisible"
+    [nzTitle]="isEditing() ? 'Edit Product' : 'Add New Product'"
+    (nzOnCancel)="closeModal()"
+    (nzOnOk)="submitForm()"
+    [nzOkLoading]="isLoading()"
+    nzWidth="650px"
+    [nzOkText]="isEditing() ? 'Update' : 'Create'"
+    [nzCancelText]="'Cancel'"
+  >
+    <ng-container *nzModalContent>
+      <form [formGroup]="productForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- NAME -->
+        <div class="col-span-2">
+          <label class="text-sm text-slate-500">Product Name</label>
+          <input
+            nz-input
+            formControlName="name"
+            placeholder="Enter product name"
+            class="form-input"
+          />
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="col-span-2">
+          <label class="text-sm text-slate-500">Description</label>
+          <textarea
+            nz-input
+            formControlName="description"
+            rows="3"
+            placeholder="Enter description"
+            class="form-input"
+          ></textarea>
+        </div>
+
+        <!-- PRICE -->
+        <div>
+          <label class="text-sm text-slate-500">Price</label>
+          <input
+            nz-input
+            type="number"
+            formControlName="price"
+            placeholder="0.00"
+            class="form-input"
+          />
+        </div>
+
+        <!-- CATEGORY -->
+        <div>
+          <label class="text-sm text-slate-500">Category</label>
+          <input nz-input formControlName="category" placeholder="Category" class="form-input" />
+        </div>
+
+        <!-- IMAGE -->
+        <div class="col-span-2">
+          <label class="text-sm text-slate-500">Image URL</label>
+          <input nz-input formControlName="image" placeholder="https://..." class="form-input" />
+        </div>
+      </form>
+    </ng-container>
+  </nz-modal>
+</div>

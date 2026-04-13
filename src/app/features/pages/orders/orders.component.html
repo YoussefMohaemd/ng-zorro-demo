@@ -1,0 +1,132 @@
+<div class="py-8 lg:py-12 space-y-10 animate-fade-in">
+  <!-- HERO -->
+  <div class="rounded-3xl p-8 bg-white/70 dark:bg-slate-900/60 backdrop-blur-xl border shadow-xl">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+      <div>
+        <span class="inline-flex items-center gap-2 text-emerald-500 text-xs font-bold">
+          <i nz-icon nzType="sync" nzSpin></i>
+          Real-time Orders
+        </span>
+
+        <h1
+          class="text-4xl lg:text-5xl font-black mt-3 bg-gradient-to-r from-sky-400 via-indigo-500 to-fuchsia-500 bg-clip-text text-transparent drop-shadow-sm"
+        >
+          Orders
+        </h1>
+
+        <p class="text-slate-500 mt-2">Complete order lifecycle management</p>
+      </div>
+
+      <button nz-button nzType="primary" (click)="exportOrders()">Export</button>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <nz-card class="rounded-2xl">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div>
+        <div class="text-2xl font-bold text-blue-500">${{ totalRevenue() | number: '1.0-0' }}</div>
+        <div class="text-slate-500">Revenue</div>
+      </div>
+
+      <div>
+        <div class="text-2xl font-bold">
+          {{ totalOrders() }}
+        </div>
+        <div class="text-slate-500">Orders</div>
+      </div>
+
+      <div>
+        <div class="text-2xl font-bold text-yellow-500">
+          {{ pendingOrders() }}
+        </div>
+        <div class="text-slate-500">Pending</div>
+      </div>
+
+      <div>
+        <div class="text-2xl font-bold text-green-500">
+          {{ deliveredOrders() }}
+        </div>
+        <div class="text-slate-500">Delivered</div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="flex flex-col lg:flex-row gap-4 mt-6">
+      <input
+        nz-input
+        placeholder="Search orders..."
+        [ngModel]="searchTerm()"
+        (ngModelChange)="searchTerm.set($event)"
+      />
+
+      <nz-select
+        style="width: 220px"
+        [ngModel]="statusFilter()"
+        (ngModelChange)="statusFilter.set($event)"
+      >
+        <nz-option nzValue="all" nzLabel="All"></nz-option>
+        <nz-option nzValue="pending" nzLabel="Pending"></nz-option>
+        <nz-option nzValue="shipped" nzLabel="Shipped"></nz-option>
+        <nz-option nzValue="delivered" nzLabel="Delivered"></nz-option>
+        <nz-option nzValue="cancelled" nzLabel="Cancelled"></nz-option>
+      </nz-select>
+    </div>
+  </nz-card>
+
+  <!-- TABLE -->
+  <nz-card class="rounded-2xl">
+    <nz-table [nzData]="filteredOrders()" [nzLoading]="isLoading()" [nzFrontPagination]="false">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Status</th>
+          <th>Total</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let order of filteredOrders(); trackBy: trackByFn">
+          <td>#{{ order.orderId }}</td>
+          <td>{{ order.customerName }}</td>
+          <td>{{ order.date | date: 'short' }}</td>
+
+          <td>
+            <span
+              class="px-2 py-1 rounded-full text-xs"
+              [ngClass]="{
+                'bg-yellow-100 text-yellow-600': order.status === 'pending',
+                'bg-blue-100 text-blue-600': order.status === 'shipped',
+                'bg-green-100 text-green-600': order.status === 'delivered',
+                'bg-red-100 text-red-600': order.status === 'cancelled',
+              }"
+            >
+              {{ order.status }}
+            </span>
+          </td>
+
+          <td>${{ order.total }}</td>
+
+          <td class="flex gap-2">
+            <button nz-button nzSize="small">View</button>
+
+            <button
+              nz-button
+              nzType="primary"
+              nzSize="small"
+              *ngIf="order.status === 'pending'"
+              (click)="retryOrder(order)"
+            >
+              Retry
+            </button>
+
+            <button nz-button nzDanger nzSize="small" (click)="cancelOrder(order)">Cancel</button>
+          </td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </nz-card>
+</div>
